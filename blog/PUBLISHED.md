@@ -9,3 +9,4 @@ One line per publish, written by .github/workflows/weekly-publish.yml.
 2026-11-16 first-frost-on-artificial-turf
 2026-11-23 turkey-fryer-and-fire-pit-near-artificial-turf
 2026-11-30 christmas-decorations-on-artificial-turf
+2026-12-07 putting-green-slow-on-winter-mornings
