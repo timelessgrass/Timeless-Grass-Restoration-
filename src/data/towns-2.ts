@@ -105,7 +105,7 @@ export const TOWNS_2: Town[] = [
       { q: 'Does Cypress River Plantation turf need different care than the golf-course yards?', a: 'Yes. Waterway humidity keeps its shaded, low-side turf damp most of the year, growing algae and odor bacteria there. We treat those zones with algae and mold removal.' },
     ],
     nearby: ['murrells-inlet', 'socastee', 'myrtle-beach'],
-    sources: ['https://en.wikipedia.org/wiki/Burgess,_South_Carolina', 'https://greaterburgesscommunity.org/neighborhood-network.html', 'https://cypressriverpoa.fswp2.net/', 'https://www.postandcourier.com/myrtle-beach/news/horry-county-murrells-inlet-burgess-growth-sc/article_dda9fc0e-8fa1-4469-b52e-e2ee59943032.html', 'https://horrycounty-sc.elaws.us/code/coor_ch17.7_artiii_div1_sec17.7-27'],
+    sources: ['https://en.wikipedia.org/wiki/Burgess,_South_Carolina', 'https://greaterburgesscommunity.org/network-neighborhood/', 'https://cypressriverpoa.fswp2.net/', 'https://www.postandcourier.com/myrtle-beach/news/horry-county-murrells-inlet-burgess-growth-sc/article_dda9fc0e-8fa1-4469-b52e-e2ee59943032.html', 'https://horrycounty-sc.elaws.us/code/coor_ch17.7_artiii_div1_sec17.7-27'],
   },
   {
     slug: 'calabash',

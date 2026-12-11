@@ -6,7 +6,7 @@ import { ALL_SERVICES as SERVICES, ALL_PROBLEMS as PROBLEMS, ALL_GUIDES as GUIDE
 export const GET: APIRoute = () => {
   const body = `# ${brand.name}
 
-> ${brand.tagline}. Owner-operated by ${brand.owner} (${brand.ownerYears} years in artificial turf and putting greens) since ${brand.founded}. Serves ${area.name}: ${area.line}. Phone ${brand.phone}. Email ${brand.email}.
+> ${brand.tagline}. Owner-operated by ${brand.owner} (${brand.ownerYears} years in artificial turf and putting greens). Serves ${area.name}: ${area.line}. Phone ${brand.phone}. Email ${brand.email}.
 
 ## Pricing (as of ${P.updated})
 - ${P.essential.name}: $${P.rows[0].essential}–$${P.rows[5].essential} by square footage (up to 5,000 sq ft); larger yards quoted.

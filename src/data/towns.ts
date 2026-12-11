@@ -228,7 +228,7 @@ export const TOWNS: Town[] = [
       { q: 'Is Barefoot Resort water different from the beach side?', a: 'Yes. West of the Waterway gets Bull Creek water only; the beach side gets a blend that includes a city well. Neither publishes hardness, so white crust here is more often a private well or dried salt than the tap.' },
     ],
     nearby: ['little-river', 'myrtle-beach', 'longs'],
-    sources: ['https://en.wikipedia.org/wiki/North_Myrtle_Beach,_South_Carolina', 'https://www.nmb.us/833/Short-term-Rentals', 'https://www.nmb.us/DocumentCenter/View/5580/Short-term-Rental-Rules', 'https://www.heremyrtlebeach.com/2026/06/30/north-myrtle-beach-rental-rule-debate/', 'https://www.nmb.us/179/Beach-Ordinances', 'https://www.nmb.us/DocumentCenter/View/5192/North-Myrtle-Beach_2025-Water-Quality-Report', 'https://library.municode.com/sc/north_myrtle_beach/codes/code_of_ordinances?nodeId=COOR_CH13STMAERCO', 'https://www.nmb.us/387/Dog-Park'],
+    sources: ['https://en.wikipedia.org/wiki/North_Myrtle_Beach,_South_Carolina', 'https://www.nmb.us/833/Short-term-Rentals', 'https://www.nmb.us/DocumentCenter/View/5580/Short-term-Rental-Rules', 'https://www.nmb.us/179/Beach-Ordinances', 'https://www.nmb.us/DocumentCenter/View/5192/North-Myrtle-Beach_2025-Water-Quality-Report', 'https://library.municode.com/sc/north_myrtle_beach/codes/code_of_ordinances?nodeId=COOR_CH13STMAERCO', 'https://www.nmb.us/387/Dog-Park'],
   },
   {
     slug: 'little-river',

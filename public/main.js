@@ -17,12 +17,24 @@
     $$('a', drawer).forEach((a) => a.addEventListener('click', () => setDrawer(false)));
 
     const drops = $$('.nav__drop');
-    const setDrop = (d, open) => { d.classList.toggle('is-open', open); $('button', d).setAttribute('aria-expanded', open); };
+    const setDrop = (d, open) => { d.classList.toggle('is-open', open); d.classList.toggle('is-dismissed', !open); $('button', d).setAttribute('aria-expanded', open); };
     drops.forEach((d) => {
+      // Escape keeps the menu closed while focus returns to its trigger. A fresh
+      // pointer or keyboard entry restores the hover/focus opening behavior.
+      d.addEventListener('pointerenter', () => d.classList.remove('is-dismissed'));
+      d.addEventListener('focusin', (e) => { if (!d.contains(e.relatedTarget)) d.classList.remove('is-dismissed'); });
       $('button', d).addEventListener('click', () => { const open = !d.classList.contains('is-open'); drops.forEach((o) => setDrop(o, false)); setDrop(d, open); });
       $$('a', d).forEach((a) => a.addEventListener('click', () => { setDrop(d, false); a.blur(); }));
     });
     document.addEventListener('click', (e) => { drops.forEach((d) => { if (!d.contains(e.target)) setDrop(d, false); }); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const visibleDrops = drops.filter((d) => !d.classList.contains('is-dismissed') && d.matches('.is-open, :hover, :focus-within'));
+      const openDrop = visibleDrops.find((d) => d.contains(document.activeElement)) || visibleDrops[0];
+      if (!drawer.hidden) { setDrawer(false); burger.focus(); }
+      else if (openDrop) $('button', openDrop).focus();
+      drops.forEach((d) => setDrop(d, false));
+    });
   }
 
   // Scroll reveals: single elements, staggered groups (children get --i), and the closing band's photo
@@ -32,20 +44,7 @@
   }), { rootMargin: '0px 0px -8% 0px' });
   $$('[data-reveal], [data-stagger], .final').forEach((el) => io.observe(el));
 
-  // Count-up numbers (the final value ships in the HTML)
-  const counter = new IntersectionObserver((entries) => entries.forEach((e) => {
-    if (!e.isIntersecting) return;
-    counter.unobserve(e.target);
-    if (reduce) return;
-    const el = e.target, end = +el.dataset.count, t0 = performance.now(), dur = 1400;
-    const tick = (t) => {
-      const p = Math.min(1, (t - t0) / dur);
-      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString('en-US');
-      if (p < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }), { threshold: 0.6 });
-  $$('[data-count]').forEach((el) => counter.observe(el));
+  // Numeric business facts stay at their server-rendered values from the first frame.
 
   // Mobile call bar: appears once the page's own hero buttons have scrolled away, hides while a form is on screen
   const mbar = $('.mbar');

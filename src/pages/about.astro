@@ -10,7 +10,7 @@ import CtaStrip from '../components/CtaStrip.astro';
 import { brand, area, SITE_URL } from '../data/site';
 const crumbs = [{ name: 'Home', item: '/' }, { name: 'About', item: '/about/' }];
 const q = `Who is behind ${brand.name}?`;
-const a = `${brand.name} is owner-operated by ${brand.owner}, who has worked in artificial turf for ${brand.ownerYears} years, building and caring for lawns and putting greens. The restoration company was started in ${brand.founded} to clean, treat and restore turf that is already in the ground across ${area.name}. New turf is installed by his sister company, ${brand.sister.name}. Call ${brand.phone} to talk to him directly.`;
+const a = `${brand.name} is owner-operated by ${brand.owner}, who has worked in artificial turf for ${brand.ownerYears} years, building and caring for lawns and putting greens. The restoration company cleans, treats and restores turf that is already in the ground across ${area.name}. New turf is installed by his sister company, ${brand.sister.name}. Call ${brand.phone} to talk to him directly.`;
 const schema = [{ '@type': 'Person', '@id': `${SITE_URL}/about/#brian`, name: brand.owner, jobTitle: 'Owner', worksFor: { '@id': `${SITE_URL}/#business` }, knowsAbout: ['Artificial turf', 'Synthetic putting greens', 'Turf cleaning and restoration'] }];
 ---
 <Base title={`About Brian | ${brand.name}`} description={`Brian has 13 years in artificial turf and putting greens. Why a turf builder started a turf cleaning company on the Grand Strand, and what blown clean means.`} crumbs={crumbs} answer={{ question: q, answer: a }} schema={schema}>

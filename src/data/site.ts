@@ -32,7 +32,7 @@ export const brand = {
   tagline: 'Turf cleaning, pet odor removal & putting green restoration on the Grand Strand',
   owner: 'Brian',
   ownerYears: 13, // Brian, 2026-09-04 call 00:32:45: "I've been doing turf for 13 years"
-  founded: 2024,
+  founded: 2024, // Historical unconfirmed default. Do not publish until Brian answers research/QUESTIONS-FOR-BRIAN.md #6.
   phone: '303-349-2368',
   phoneHref: 'tel:+13033492368',
   smsHref: 'sms:+13033492368',

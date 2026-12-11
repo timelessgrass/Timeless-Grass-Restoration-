@@ -110,10 +110,10 @@ p{margin:0}
 .nav__link:hover{background:var(--cream)}
 .nav__drop{position:relative}
 .nav__drop .ic{transition:transform .3s var(--ease)}
-.nav__drop.is-open .ic,.nav__drop:hover .ic{transform:rotate(180deg)}
+.nav__drop.is-open .ic,.nav__drop:not(.is-dismissed):hover .ic{transform:rotate(180deg)}
 .mega{position:absolute;top:calc(100% + 12px);left:-20px;display:grid;grid-template-columns:1.15fr .9fr 1fr;gap:26px;width:780px;padding:26px;background:#fff;border:1px solid var(--stone);border-radius:var(--r);box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .3s var(--ease),visibility .2s}
 .mega::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
-.nav__drop:hover .mega,.nav__drop:focus-within .mega,.nav__drop.is-open .mega{opacity:1;visibility:visible;transform:none}
+.nav__drop:not(.is-dismissed):hover .mega,.nav__drop:not(.is-dismissed):focus-within .mega,.nav__drop.is-open .mega{opacity:1;visibility:visible;transform:none}
 .mega--learn{width:720px;grid-template-columns:1fr 1fr 1fr}
 .mega__h{margin-bottom:8px;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .mega__col a{display:flex;gap:10px;align-items:flex-start;margin:0 -10px;padding:7px 10px;border-radius:var(--r-sm);font-size:.92rem;font-weight:600;text-decoration:none;color:var(--dark)}
@@ -781,13 +781,14 @@ a.card{text-decoration:none;color:inherit}
    and main.js reveals anything already in view immediately. */
 @property --pos{syntax:'<percentage>';inherits:true;initial-value:50%}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes enterUp{from{transform:translateY(18px)}to{transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.4)}}
 @keyframes zoomIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
 @keyframes mediaIn{from{opacity:0;transform:scale(1.04);clip-path:inset(6% 6% 6% 6% round var(--r-lg))}to{opacity:1;transform:none;clip-path:inset(0 round var(--r-lg))}}
 @keyframes floaty{50%{transform:translateY(-6px)}}
 @keyframes peek{0%,100%{--pos:50%}30%{--pos:72%}65%{--pos:30%}}
 @keyframes shine{from{transform:translateX(-120%) skewX(-18deg)}to{transform:translateX(220%) skewX(-18deg)}}
-.intro{animation:rise .9s var(--ease) both;animation-delay:calc(var(--d,0) * 90ms)}
+.intro{animation:enterUp .9s var(--ease) both;animation-delay:calc(var(--d,0) * 90ms)}
 .intro-media{animation:mediaIn 1.2s var(--ease) .15s both}
 /* Above the fold the same flourish runs short: a 1.2 s fade on the hero photo was holding Largest
    Contentful Paint back by about a second on mobile. */
@@ -795,12 +796,14 @@ a.card{text-decoration:none;color:inherit}
 .sub-hero .intro-media{animation-duration:.55s;animation-delay:0s}
 /* The hero photo is the Largest Contentful Paint element: it paints as soon as it arrives, no fade. */
 .hero .intro-media{animation:none}
-.hero__badge.intro{animation:rise .9s var(--ease) .75s both,floaty 6s ease-in-out 1.8s infinite}
-.js [data-reveal]{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.hero__badge.intro{animation:enterUp .9s var(--ease) .75s both,floaty 6s ease-in-out 1.8s infinite}
+/* Text, quote actions and forms stay readable while their positional motion runs.
+   A late or failed main.js must never leave them transparent. */
+.js [data-reveal]{transform:translateY(22px);transition:transform .8s var(--ease)}
 .js [data-reveal="scale"]{transform:scale(.96)}
 .js [data-reveal].is-in{opacity:1;transform:none}
 .js [data-reveal]:not(.is-in) .kicker::before{width:0}
-.js [data-stagger]>*{opacity:0;transform:translateY(20px);transition:opacity .7s var(--ease),transform .7s var(--ease),border-color .35s,box-shadow .35s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
+.js [data-stagger]>*{transform:translateY(20px);transition:transform .7s var(--ease),border-color .35s,box-shadow .35s var(--ease);transition-delay:calc(var(--i,0) * 70ms)}
 .js [data-stagger].is-in>*{opacity:1;transform:none}
 .js [data-stagger].is-in>*:hover{transition-delay:0s}
 .btn--green.btn--lg{position:relative;overflow:hidden}
