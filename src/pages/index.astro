@@ -59,7 +59,7 @@ const quiz = {
 {/* The hero photo is the Largest Contentful Paint element; preloading it starts the download with the
     HTML instead of after the stylesheet (Lighthouse measured a second of load delay). */}
 <link slot="head" rel="preload" as="image" href={hero.src} imagesrcset={hero.srcset} imagesizes={hero.sizes} fetchpriority="high">
-<section class="hero">
+<section class="hero hero--home">
   <div class="wrap hero__grid">
     <div class="hero__copy">
       <p class="eyebrow intro" style="--d:0">Turf cleaning · Pet odor removal · Putting greens</p>

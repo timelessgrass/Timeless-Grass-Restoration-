@@ -252,7 +252,9 @@
         if (window.fbq && form.dataset.fbq) window.fbq('track', form.dataset.fbq, { content_name: form.getAttribute('name') });
         form.reset();
         $$('[data-hint-out]', form).forEach((b) => { b.hidden = true; });
-        if (done) {
+        if (form.classList.contains('is-quote-wizard')) {
+          form.dispatchEvent(new Event('quote:sent'));
+        } else if (done) {
           const first = String(data.get('name') || '').trim().split(/\s+/)[0].slice(0, 24);
           if (first) $('[data-done-name]', done).textContent = `, ${first.charAt(0).toUpperCase()}${first.slice(1)}`;
           form.classList.add('is-done');
