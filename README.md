@@ -74,3 +74,9 @@ The December 2026 dependency update moves the build to Astro 7.5 and Node 24. Th
 The scoped npm override pins `css-what` to `8.1.0` below `svgo`. This addresses the selector parser advisories without downgrading Astro. Keep the checked-in lockfile and supported Node version. Remove the override when upstream accepts the patched version, then rerun the build and tests before release.
 
 The weekly selector also verifies the latest journal batch with `--verify-live`, even after more than seven days. A journal entry records the deploy request, not proof that deployment succeeded. Missing or redirected articles are retried with an empty rebuild-trigger commit when needed; unavailable verification fails explicitly. A verified quiet week does not trigger a build.
+
+### Mobile quote flow
+
+On screens up to 760px wide, the main quote buttons open a full-screen five-step form; `/quote/` opens it directly. `public/mobile-quote.js` enhances the existing `QuoteForm` and keeps its field names, membership presets, Make delivery and success-only Lead tracking. Closing or switching to desktop restores the original form and preserves unfinished answers. If the enhancement fails to load, the original form remains available. `public/mobile-quote.css` keeps navigation on screen, adjusts for the visual viewport and fits the homepage hero above the first fold on phones. Extremely constrained or zoomed layouts retain accessible internal overflow.
+
+Validate the five steps, required fields, Back/close, presets, a failed-send retry and successful submission with locally intercepted POSTs. Check phone and desktop, small viewports and script failure; do not send test leads to production.
