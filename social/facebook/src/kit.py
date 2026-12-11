@@ -177,7 +177,7 @@ page = f'''<!doctype html>
   <header class="top">
     <p class="eyebrow">Timeless Turf Restoration</p>
     <h1>Facebook kit</h1>
-    <p class="lede">Download an image, copy its caption, then paste both into a new post on the Page. Post them in order and pin post 1.</p>
+    <p class="lede">Historical draft assets retained for reference. Some images use an older wordmark. Use the December 2026 client review pack for current draft artwork. Ty and Brian must review captions, prices and business details before anything is posted.</p>
     <ul class="jump">
       <li><a href="#images">Cover &amp; profile</a></li>
       <li><a href="#google">Google profile</a></li>

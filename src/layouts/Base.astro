@@ -41,7 +41,6 @@ const graph: any[] = [
     email: brand.email,
     image: og,
     logo: new URL('/assets/brand/logo.png', Astro.site).href,
-    foundingDate: String(brand.founded),
     founder: { '@type': 'Person', name: brand.owner },
     priceRange: '$199–$899+',
     /* Service-area business: no storefront, so areaServed instead of an address. */

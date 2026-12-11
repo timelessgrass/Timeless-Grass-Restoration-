@@ -1,24 +1,27 @@
 # TIMELESS Turf Restoration
 
-Static site (Astro 5, no client framework) for the turf cleaning and restoration company on the Grand Strand. Built by To The Max Media.
+Static site (Astro 7, no client framework) for the turf cleaning and restoration company on the Grand Strand. Built by To The Max Media.
 
 ## Run
 
 ```
-npm install
+nvm use         # Node 24, from .nvmrc
+npm ci
 npm run dev      # http://localhost:4321
 npm run build    # -> dist/
+npm run test:unit
 ```
 
 Netlify: build `npm run build`, publish `dist` (declared in `netlify.toml`). Website lead forms post directly to the Make webhooks in `src/data/site.ts`; the Meta Instant Form feeder and email routing live in `automations/make/`.
 
-## Before launch (all in `src/data/site.ts`)
+## Current site and business confirmations
 
-- `PRELAUNCH = true` puts `noindex` on every page and a blanket `Disallow` in robots.txt. Flip to `false` only when the items below are settled.
-- `brand.name` — working name from Brian's call. The logo matches it; every logo file is generated from `brand/logo-source.png` by `python3 scripts/brand-assets.py`.
-- `brand.phone` — currently the Grass & Greens number. A separate brand needs its own local (843) number so the Google Business Profile and the site match byte-for-byte.
-- `SITE_URL` — no domain registered yet; canonicals and the sitemap use it.
-- Then: create the GBP as a service-area business, mirror NAP to Yelp / Nextdoor / Bing / Apple / Facebook, verify Search Console + Bing Webmaster, submit `/sitemap.xml`.
+- The live website is `https://timelessturfrestoration.com`. `SITE_URL` and canonicals use the bare domain.
+- `PRELAUNCH = false` has allowed indexing since September 15, 2026. Quote, ad and follow-up routes intentionally use `noindex`; they remain crawlable so search engines can read that instruction.
+- `brand.name` and the logo match the current website. Logo files are generated from `brand/logo-source.png` by `python3 scripts/brand-assets.py`.
+- `brand.phone` remains Brian's supplied `303-349-2368`. A separate local number and the correct business profile still need Brian's confirmation. Do not replace the number or send review requests to an assumed profile.
+- Search Console, Bing Webmaster and listing ownership are account checks. Source files alone do not establish that they are verified or submitted.
+- `research/QUESTIONS-FOR-BRIAN.md` records outstanding service and policy confirmations. In particular, confirm membership cancellation terms and Pet Turf ELITE's extra steps before promising them.
 
 ## Where things live
 
@@ -56,8 +59,18 @@ Fails on: broken internal links, orphan pages, titles over 60 or descriptions ov
 
 Content QA: `scripts/apply-fixes.py fixes.json` applies verified findings (each an exact, unique `quote` → `replacement`; a file that stops parsing is restored). `scripts/fix-quotes.py src/data/x.ts` repairs apostrophes inside single-quoted strings. `research/WRITER-BRIEF.md` is the rulebook for writing or reviewing any page: allowed facts, prices, methods and the Never list.
 
+The weekly publisher catches unlogged due posts since `blog/PUBLISHED.md` began. A first run without a journal uses the last seven days. Already logged and future posts are excluded. Publication fixture tests run through `npm run test:unit`.
+
+The December 2026 dependency update moves the build to Astro 7.5 and Node 24. The production site remains static. Recheck `npm audit` before release; the current four moderate transitive build-tool advisories are not resolved by forcing npm's suggested Astro downgrade.
+
 ## Adding content
 
 - A new town: add an entry to `TOWNS` with at least three blocks that are true only of that town, each fact traceable to a URL in `sources[]`. The sitemap, footer, service pages and area index pick it up automatically.
 - A new problem or guide: add to the array; link it from the service that fixes it (`problems[]`) so it is never orphaned.
 - Job photos from Brian: drop into `public/assets/img/`, reference from the town, service or problem page. Before/after pairs replace the "our work" note on the homepage.
+
+## SVG build dependency patch
+
+The scoped npm override pins `css-what` to `8.1.0` below `svgo`. This addresses the selector parser advisories without downgrading Astro. Keep the checked-in lockfile and supported Node version. Remove the override when upstream accepts the patched version, then rerun the build and tests before release.
+
+The weekly selector also verifies the latest journal batch with `--verify-live`, even after more than seven days. A journal entry records the deploy request, not proof that deployment succeeded. Missing or redirected articles are retried with an empty rebuild-trigger commit when needed; unavailable verification fails explicitly. A verified quiet week does not trigger a build.

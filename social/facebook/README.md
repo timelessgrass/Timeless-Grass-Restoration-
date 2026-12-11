@@ -1,6 +1,6 @@
 # Facebook page kit: Timeless Turf Restoration
 
-Everything needed to set up the Facebook Page: a cover banner, a profile picture, the page details and six posts with captions, plus the Google Business Profile logo and cover. Open `kit.html` to download each image and copy its caption.
+Historical draft Facebook materials retained for reference: a cover banner, a profile picture, page details and six posts with captions, plus the Google Business Profile logo and cover. Some images still have an older wordmark. Use the new December 2026 client review pack for current draft artwork, and have Ty and Brian review every caption and price before posting. These files do not establish that a Page or Business Profile has been created or updated.
 
 | File | Size | Use |
 |---|---|---|
@@ -15,11 +15,11 @@ The profile picture, Google logo, `src/logo-sticker.png` and the website's logo,
 
 ## Before it goes live
 
-- **Name.** "TIMELESS Turf Restoration" is still the working name. Facebook rejects all-caps words that aren't acronyms, so the Page name is written "Timeless Turf Restoration".
+- **Name.** The current website uses "TIMELESS Turf Restoration". The suggested Page name below is "Timeless Turf Restoration".
 - **Phone.** 303-349-2368 is the Grass & Greens number. It appears only in the captions and the contact field, not in any image, so switching to the 843 number later means editing text, not redoing graphics.
-- **Website.** No domain yet, so leave the website field empty and keep links out of posts until the site is live.
+- **Website.** The website is live at https://timelessturfrestoration.com/. Use that address in the website field and link to the matching service or quote page in a post.
 - **Logo.** The doodle logo is in. Every logo file is generated from `brand/logo-source.png`, so a revised logo means replacing that file and running `python3 scripts/brand-assets.py`. The post images still carry the older gold "TIMELESS" wordmark in their footer strip.
-- **Photos.** Every photo is a lawn or green Brian built, not a Grand Strand cleaning job, and no caption says otherwise. Swap in before-and-after photos as they come in.
+- **Photos.** This older image kit uses lawns and greens Brian built. The current website also has cleaning photos in `public/assets/img/jobs/`, with factual captions in `src/data/jobs.ts`. Use the actual cleaning photos for cleaning proof, keeping their full before/after context. Towns, dates and customer identities need Brian's confirmation.
 
 ## Page setup
 
@@ -52,7 +52,7 @@ Timeless Turf Restoration cleans, treats and restores artificial turf and synthe
 9. **Hard Water & Stain Removal**: White crust from well water or dried salt removed with a mild descaler, never muriatic acid, plus deep stain treatment.
 10. **Storm & Seasonal Cleanup**: Pollen, oak leaves, storm sand and salt cleared. Debris removed, salt and sand flushed, infill re-leveled, seams and edges checked.
 
-**Contact:** phone 303-349-2368 · email timelessgrass@gmail.com · website: leave empty until the domain is live.
+**Contact:** phone 303-349-2368 · email timelessgrass@gmail.com · website: https://timelessturfrestoration.com/
 
 **Location:** a service-area business. Don't show a street address. Add up to 10 service areas: Myrtle Beach SC, North Myrtle Beach SC, Conway SC, Surfside Beach SC, Murrells Inlet SC, Little River SC, Longs SC, Loris SC, Shallotte NC, Sunset Beach NC.
 
@@ -204,7 +204,7 @@ A Premium Restoration every quarter: deep cleaning, antimicrobial and pet odor t
 Pet Turf ELITE, $169/mo
 Everything in TIMELESS ELITE, built for multi-dog and daily-potty yards. Ask me what it adds for your yard.
 
-No long contract. You can cancel any time after the current quarter's visit.
+Ask Brian to confirm the cancellation terms before enrolling.
 
 Not sure which plan fits? Call or text 303-349-2368 and tell me about your turf and your dogs.
 
