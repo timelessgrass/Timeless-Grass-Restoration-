@@ -11,3 +11,4 @@ One line per publish, written by .github/workflows/weekly-publish.yml.
 2026-11-30 christmas-decorations-on-artificial-turf
 2026-12-07 putting-green-slow-on-winter-mornings
 2026-12-15 algae-on-shaded-turf-in-winter
+2026-12-21 holiday-dogs-on-artificial-turf
