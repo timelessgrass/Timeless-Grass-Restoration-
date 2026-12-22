@@ -1,0 +1,18 @@
+---
+import { brand } from '../data/site';
+import Icon from './Icon.astro';
+interface Props { cta: string; light?: boolean; center?: boolean }
+const { cta, light = false, center = false } = Astro.props;
+---
+<div class:list={['photo-quote', { 'photo-quote--light': light, 'photo-quote--center': center }]}>
+  <a href={brand.smsHref} data-cta={`sms-photos-${cta}`} data-contact-location={`photos-${cta}`}><Icon name="camera" />Text photos to Brian</a>
+  <small>Include your ZIP code and what’s wrong. No measurements needed to start.</small>
+</div>
+<style>
+  .photo-quote { margin-top: 12px; color: var(--on-dark); font-size: .94rem; line-height: 1.5; }
+  .photo-quote--light { color: var(--dark); }
+  .photo-quote a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; max-width: 100%; color: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .photo-quote :global(.ic) { width: 20px; height: 20px; flex: none; }
+  .photo-quote small { display: block; margin-top: 4px; max-width: 46ch; font-size: .86rem; color: inherit; }
+  .photo-quote--center { display: grid; justify-items: center; }
+</style>
